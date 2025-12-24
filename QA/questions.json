@@ -1,0 +1,162 @@
+[
+    {
+        "type": "normal",
+        "q": "What is the main **intent** of the Command Design Pattern?",
+        "options": [
+            "To define a family of algorithms and make them interchangeable.",
+            "To encapsulate a request as an object, allowing for parameterization and queuing.",
+            "To provide a simplified interface to a complex subsystem.",
+            "To notify multiple objects about an event."
+        ],
+        "ans": 1,
+        "explanation": {
+            "en": "The Command pattern turns a request into a stand-alone object. This allows you to parameterize objects with operations, delay execution, or support undoable operations.",
+            "ar": "الهدف الأساسي هو تغليف 'الطلب' (Request) داخل كائن مستقل (Object). ده بيخليك تقدر تبعت أوامر كـ parameters، تأجل تنفيذها، أو حتى تعملها Undo بسهولة."
+        },
+        "slide_hint": "Slide 3"
+    },
+    {
+        "type": "normal",
+        "q": "In the 'Restaurant Analogy', what role does the **Waiter** play?",
+        "options": [
+            "Client (Creates the order)",
+            "Receiver (Cooks the meal)",
+            "Invoker (Takes the order and initiates processing)",
+            "Command (The order slip)"
+        ],
+        "ans": 2,
+        "explanation": {
+            "en": "The Waiter acts as the **Invoker**. They take the command (Order) and trigger the process, but they do not cook the meal themselves.",
+            "ar": "الجرسون هو الـ **Invoker**. هو اللي بياخد الأمر (الطلب) من الزبون وبيبدأ عملية التنفيذ، لكن مش هو اللي بيطبخ بنفسه (مش Receiver)."
+        },
+        "slide_hint": "Slide 5"
+    },
+    {
+        "type": "normal",
+        "q": "Which component in the Command Pattern architecture is responsible for **doing the actual work**?",
+        "options": [
+            "Invoker",
+            "Command Interface",
+            "Receiver",
+            "Client"
+        ],
+        "ans": 2,
+        "explanation": {
+            "en": "The **Receiver** contains the actual business logic and knows how to perform the operations associated with carrying out a request.",
+            "ar": "الـ **Receiver** هو المكون المسؤول عن الشغل الحقيقي. هو اللي عارف إزاي ينفذ الأمر (زي اللمبة اللي بتنور، أو الطباخ اللي بيطبخ)."
+        },
+        "slide_hint": "Slide 8"
+    },
+    {
+        "type": "code",
+        "q": "What is the typical method signature declared in the `Command` interface?",
+        "options": [
+            "void handleRequest();",
+            "void execute();",
+            "void update();",
+            "void setNext();"
+        ],
+        "ans": 1,
+        "explanation": {
+            "code": "public interface Command {\n    void execute();\n}",
+            "ar": "دالة `execute()` هي الدالة القياسية في نمط الأمر. هي الزرار الموحد اللي الـ Invoker بيدوس عليه عشان ينفذ الأمر أياً كان هو إيه."
+        },
+        "slide_hint": "Slide 9"
+    },
+    {
+        "type": "code",
+        "q": "Based on the code below, who is the **Invoker**?",
+        "options": [
+            "Light",
+            "LightOnCommand",
+            "RemoteControl",
+            "Main"
+        ],
+        "ans": 2,
+        "explanation": {
+            "code": "class RemoteControl {\n    private Command command;\n    public void setCommand(Command cmd) { this.command = cmd; }\n    public void press() { command.execute(); }\n}",
+            "ar": "الـ `RemoteControl` هو الـ **Invoker**. هو اللي ماسك الأمر (Command) وهو اللي بيقرر امتى ينفذه لما ندوس على الزرار (`press()`)."
+        },
+        "slide_hint": "Slide 12"
+    },
+    {
+        "type": "normal",
+        "q": "What is a major **advantage** (Pro) related to the 'Undo/Redo' feature in this pattern?",
+        "options": [
+            "It is impossible to implement Undo/Redo.",
+            "Undo/Redo is automatic without extra code.",
+            "It is easy to implement Undo because commands are objects that can store state.",
+            "It requires strictly linear execution, preventing Undo."
+        ],
+        "ans": 2,
+        "explanation": {
+            "en": "Since commands are objects, they can store the state required to reverse an operation, making the implementation of Undo/Redo straightforward.",
+            "ar": "بما إن الأمر عبارة عن 'Object'، نقدر نخزن حالته (State) قبل التنفيذ. ده بيسهل جداً إننا نعمل `undo()` عشان نرجع في الأمر لو حبينا."
+        },
+        "slide_hint": "Slide 15"
+    },
+    {
+        "type": "normal",
+        "q": "What is the main **disadvantage** (Con) known as 'Class Explosion'?",
+        "options": [
+            "The pattern requires too much memory for the Invoker.",
+            "You need to create a separate ConcreteCommand class for every operation.",
+            "The code becomes too slow to execute.",
+            "It tightly couples the Client to the Receiver."
+        ],
+        "ans": 1,
+        "explanation": {
+            "en": "You might end up with a huge number of classes because each distinct operation or request implementation requires its own ConcreteCommand class.",
+            "ar": "عيب النمط ده إن عدد الكلاسات بيزيد جداً (Class Explosion). لكل أمر مختلف (نور، تكييف، باب، إلخ)، محتاج تعمل كلاس `Command` مخصوص ليه."
+        },
+        "slide_hint": "Slide 16"
+    },
+    {
+        "type": "code",
+        "q": "In the Client code, what is the correct order of assembly?",
+        "options": [
+            "Create Invoker -> Create Command -> Create Receiver",
+            "Create Receiver -> Create Command (with Receiver) -> Set Invoker",
+            "Create Command -> Create Invoker -> Create Receiver",
+            "Create Invoker -> Create Receiver -> No Command needed"
+        ],
+        "ans": 1,
+        "explanation": {
+            "code": "Light light = new Light(); // Receiver\nCommand on = new LightOnCommand(light); // Command wraps Receiver\nRemote remote = new Remote(); // Invoker\nremote.setCommand(on);",
+            "ar": "الترتيب الصح: 1. نجهز الـ Receiver (الجهاز). 2. نعمل الـ Command ونديله الـ Receiver. 3. ندي الـ Command للـ Invoker (الريموت)."
+        },
+        "slide_hint": "Slide 14"
+    },
+    {
+        "type": "normal",
+        "q": "Which relationship best describes the connection between **Invoker** and **Receiver** in this pattern?",
+        "options": [
+            "Tightly Coupled (Invoker directly calls Receiver methods).",
+            "Inheritance (Invoker inherits from Receiver).",
+            "Decoupled (Invoker talks to Command interface, not Receiver directly).",
+            "One-to-One (One Invoker can only have one Receiver)."
+        ],
+        "ans": 2,
+        "explanation": {
+            "en": "The pattern ensures **Decoupling**. The Invoker only calls `command.execute()` and doesn't know who the Receiver is or what the actual work is.",
+            "ar": "العلاقة هي **فصل تام (Decoupling)**. الـ Invoker ميعرفش مين الـ Receiver أصلاً. هو بس بينادي `execute()` على الـ Interface، والـ Command هو اللي يتصرف."
+        },
+        "slide_hint": "Slide 4"
+    },
+    {
+        "type": "normal",
+        "q": "Can a single Invoker map to different Commands dynamically?",
+        "options": [
+            "No, it's hardcoded at compile time.",
+            "Yes, you can parameterize the Invoker with different commands at runtime.",
+            "Only if they share the same Receiver.",
+            "No, an Invoker can only hold one command type forever."
+        ],
+        "ans": 1,
+        "explanation": {
+            "en": "Yes! That's the power of parameterization. You can switch the command inside an Invoker (e.g., change button function) at runtime easily.",
+            "ar": "أيوة طبعاً! دي ميزة قوية. تقدر تغير وظيفة الزرار (Invoker) في أي وقت بإنك تديله Command مختلف (Run-time Parameterization)."
+        },
+        "slide_hint": "Slide 6"
+    }
+]
